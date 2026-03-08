@@ -1,0 +1,13 @@
+{
+  "id": "data_id2_it1__opus",
+  "type": "code",
+  "title": "RelBench Foreign-Key Join Cardinality Distribution Dataset",
+  "summary": "Demo notebook for the RelBench Foreign-Key Join Cardinality Distribution Dataset. Loads 15 FK join examples across 5 RelBench databases (rel-event, rel-f1, rel-salt, rel-stack, rel-trial), parses JSON-encoded cardinality statistics, displays per-dataset summary tables, and visualizes max/min cardinality ratios and moment-cardinality ladder bucket distributions. Uses mini_demo_data.json loaded from GitHub URL with local fallback.",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260308_160111/3_invention_loop/iter_1/gen_art/data_id2_it1__opus",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260308_160111/4_gen_paper_repo/data_id2_it1__opus",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260308_160111/4_gen_paper_repo/data_id2_it1__opus/data_code_demo.ipynb"
+}

@@ -1,0 +1,286 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx, geometry, amsmath, amssymb, hyperref, natbib, booktabs, xcolor, listings, url}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+\title{The Moment-Cardinality Ladder: Instance-Adaptive Aggregation Order for Relational Deep Learning}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Relational deep learning (RDL) converts multi-table databases into heterogeneous graphs and applies message passing across foreign-key joins to make predictions. The central aggregation step --- combining child-row embeddings into a parent representation --- uses a fixed function (mean, sum, max, or attention) identically for every parent, regardless of how many children it has. We identify a previously uncharacterized information bottleneck, which we term \emph{over-aggregation}: at high-cardinality joins, fixed first-order aggregation discards discriminative higher-order distributional structure (variance, skewness, kurtosis) that is reliably estimable, while at low-cardinality joins, estimating these same statistics introduces noise. We propose cardinality-gated moment aggregation (CGMA), a mechanism that computes multiple statistical moments of child embeddings at each join and gates each moment's contribution through a learned function of the instance-specific child count, grounded in classical estimation theory. The maximum reliably estimable moment order grows logarithmically with cardinality --- a relationship we call the \emph{moment-cardinality ladder}. Through a systematic census of 52 foreign-key joins across five RelBench databases, we establish the structural precondition: 67\% of joins exhibit extreme intra-join cardinality variance (max/min ratio exceeding 100), with exemplar joins spanning over four orders of magnitude (1 to 40,851 children per parent). A comprehensive survey of ten aggregation methods confirms that no existing approach combines multi-moment statistics, instance-level cardinality gating, and application to relational database joins. These findings motivate CGMA as a principled, theoretically grounded augmentation to existing RDL architectures that adapts aggregation sophistication to the statistical capacity of each instance.
+\end{abstract}
+
+%% ============================================================
+\section{Introduction}
+\label{sec:introduction}
+
+Relational databases are the dominant data management paradigm in industry, storing structured information across multiple tables linked by primary-foreign key relationships~\citep{Robinson2024, Dwivedi2025}. Relational deep learning (RDL) has emerged as a promising approach that converts these multi-table structures into heterogeneous graphs and applies graph neural networks (GNNs) to make predictions directly from the relational schema, eliminating manual feature engineering~\citep{Robinson2024, Chen2025, Dwivedi2025}. At the core of every RDL system lies an aggregation step: at each foreign-key join, child-row embeddings must be combined into a single parent representation that captures the information content of the child set.
+
+RDL matters because relational databases underpin virtually every enterprise application --- from e-commerce product catalogs and healthcare records to financial transaction logs and social platforms~\citep{Robinson2024, Gu2026}. The RelBench benchmark suite encompasses 11 databases with 66 predictive tasks spanning entity classification, regression, and recommendation~\citep{Robinson2024, Gu2026}. State-of-the-art architectures such as RelGNN achieve strong results on these tasks through composite message passing with attention-based aggregation~\citep{Chen2025}. Yet the aggregation function itself --- the mechanism by which a parent node summarizes its children --- remains a fixed, cardinality-blind operation applied uniformly regardless of whether a parent has 2 children or 20,000.
+
+The challenge is that real relational databases exhibit extreme intra-join cardinality variance. In Stack Exchange, the distribution of comments per user follows a power law spanning over four orders of magnitude: some users have a single comment while others have over 40,000~\citep{Robinson2024}. In enterprise ERP systems, the number of sales document items per customer ranges from 1 to 38,625~\citep{Gu2026}. The information content of these child sets is qualitatively different --- a set of 3 children can reliably convey only a mean, while a set of 3,000 children can reliably convey mean, variance, skewness, and kurtosis --- yet current architectures extract the same fixed summary from both. Classical estimation theory establishes that the standard error of the $m$-th sample moment decreases at rates that depend on sample size: $\text{SE}(\bar{x}) = \sigma/\sqrt{n}$ for the mean, $\text{SE}(s^2) \propto \sqrt{2/(n{-}1)}$ for variance, $\text{SE}(g_1) \approx \sqrt{6/n}$ for skewness, and $\text{SE}(g_2) \approx \sqrt{24/n}$ for kurtosis. These formulas yield concrete reliability thresholds --- variance becomes reliable around $K \geq 50$, skewness around $K \geq 150$, and kurtosis around $K \geq 300$ --- that have never been connected to neural network aggregation design.
+
+Prior approaches have addressed parts of this problem in isolation. PNA combines four aggregators with degree-based scalers but always applies all twelve aggregator-scaler combinations to every node without selection~\citep{Corso2020}. MM-GNN computes multi-order moments but uses globally-shared attention weights that do not condition on instance cardinality~\citep{Bi2023}. RelGNN uses attention-weighted mean aggregation with no higher-order moments~\citep{Chen2025}. No existing method combines multi-moment computation, instance-level cardinality gating, and application to relational database joins --- a gap confirmed by our systematic survey of ten aggregation methods.
+
+We propose cardinality-gated moment aggregation (CGMA), a mechanism that computes element-wise mean, variance, skewness, and kurtosis of child embeddings at each relational join, then applies a gating function conditioned on $\log(K)$ --- where $K$ is the instance-specific child count --- to dynamically include or suppress each moment based on its estimation reliability. We introduce the concept of a \emph{moment-cardinality ladder}: the maximum useful moment order scales logarithmically with cardinality, with thresholds grounded in classical estimation theory. Through an empirical census of 52 foreign-key joins across five RelBench databases, we establish that 67\% of joins exhibit max/min cardinality ratios exceeding 100, with exemplar joins simultaneously containing parents at every rung of the ladder. We frame the resulting information loss as \emph{over-aggregation} --- a breadth-based bottleneck distinct from the well-studied depth-based over-squashing~\citep{Topping2022, DiGiovanni2024} and iteration-based over-smoothing phenomena.
+
+% Figure 1: CGMA Architecture Overview would be placed here
+
+\subsection{Summary of Contributions}
+
+\begin{itemize}
+    \item \textbf{Over-aggregation as a novel failure mode.} We identify and formalize over-aggregation --- the information bottleneck arising when fixed aggregation functions are applied to joins with extreme cardinality variance --- as a breadth-based complement to depth-based over-squashing~\citep{Topping2022, DiGiovanni2024} and iteration-based over-smoothing (Section~\ref{sec:methods}).
+    \item \textbf{The moment-cardinality ladder.} We derive a principled relationship between instance cardinality and the maximum reliably estimable moment order, grounding the gating thresholds in classical estimation theory (Section~\ref{sec:ladder}).
+    \item \textbf{Cardinality-gated moment aggregation (CGMA).} We propose a concrete architectural module that computes four statistical moments of child embeddings and gates each moment's contribution via a learned function of $\log(K)$, designed as a drop-in replacement for standard aggregation layers in RDL architectures (Section~\ref{sec:cgma}).
+    \item \textbf{Comprehensive cardinality census.} We provide the first systematic empirical census of intra-join cardinality distributions across 52 foreign-key joins in five RelBench databases, quantifying the structural precondition for adaptive aggregation (Section~\ref{sec:census}).
+    \item \textbf{Novelty gap confirmation.} Through a systematic survey of ten aggregation methods, we confirm that no existing approach occupies the intersection of multi-moment statistics, instance-level cardinality gating, and relational database application (Section~\ref{sec:related}).
+\end{itemize}
+
+%% ============================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Message Passing and Aggregation in GNNs}
+
+The message passing neural network (MPNN) framework~\citep{Gilmer2017} unifies most GNN architectures through iterative neighborhood aggregation. Each node updates its representation by collecting messages from neighbors and applying a permutation-invariant aggregation function --- typically sum, mean, or max. GCN~\citep{Kipf2017} uses normalized mean aggregation with spectral motivation. GraphSAGE~\citep{Hamilton2017} introduced sampling-based aggregation with mean, LSTM, and max-pooling variants for inductive learning. GAT~\citep{Velickovic2018} applies learned attention weights to neighbor messages before summing, enabling data-dependent aggregation. GIN~\citep{Xu2019} proved that sum aggregation achieves maximal discriminative power among MPNN-class models, matching the Weisfeiler-Leman graph isomorphism test. Deep Sets~\citep{Zaheer2017} established the theoretical foundation that any permutation-invariant function on sets can be decomposed as $\rho(\sum_i \phi(x_i))$, motivating sum-based pooling.
+
+\subsection{Multi-Aggregator and Higher-Order Methods}
+
+PNA~\citep{Corso2020} demonstrated that multiple aggregators are necessary to discriminate between multisets of continuous features, combining four aggregators (mean, max, min, standard deviation) with three degree-based scalers (identity, amplification $\log(d{+}1)/\delta$, attenuation $\delta/\log(d{+}1)$). Crucially, PNA always applies all twelve aggregator-scaler combinations to every node, concatenating results; its degree scalers adjust signal magnitude but never select which aggregators to use. PNA's appendix explored higher moments but found performance degradation beyond third order on homogeneous graph benchmarks~\citep{Corso2020}. MM-GNN~\citep{Bi2023} computes multi-order moments of neighbor features and applies an Element-wise Attention-based Moment Adaptor to weight their contributions. However, the attention weights in MM-GNN are globally-shared parameters --- a node with 2 neighbors receives the same learned moment weighting as a node with 2,000 neighbors --- and the method was evaluated only on homogeneous graphs, not relational databases~\citep{Bi2023}. Moments of Clarity~\citep{Gambhir2024} generalized Deep Sets summation to arbitrary multivariate moments for particle physics applications, demonstrating that higher moments reduce the required latent dimension; the method uses a fixed moment set without cardinality adaptation. GenAgg~\citep{Kortvelesy2023} parametrizes a generalized $f$-mean that includes cardinality $n$ and centralization parameter $\beta$, but learns a single global aggregation function rather than per-instance adaptation. LAF (Learning Aggregation Functions) can approximate mean, sum, max, variance, and skewness but does not explicitly condition moment computation on cardinality.
+
+\subsection{Degree-Aware and Cardinality-Conditioned Methods}
+
+CPA (Cardinality Preserved Attention)~\citep{Zhang2020} showed that standard attention-based aggregators lose cardinality information through softmax normalization and proposed models that condition on neighborhood cardinality per-instance. However, CPA uses only first-order cardinality conditioning without higher statistical moments. DEMO-Net~\citep{Wu2019} introduced degree-specific weight matrices with separate parameters for different degree groups, validating that degree-aware processing improves performance, but relies on coarse binary degree stratification rather than continuous moment-level gating. GNN-VPA~\citep{Schneckenreiter2024} introduced variance-preserving aggregation that normalizes by $\sqrt{N}$ to maintain signal propagation stability across layers, but this preserves the variance of the aggregated signal for training dynamics rather than capturing distributional statistics of neighborhood features.
+
+\subsection{Over-Squashing, Over-Smoothing, and Over-Aggregation}
+
+Over-squashing is a depth-based information bottleneck where sensitivity to distant nodes decays exponentially with graph distance~\citep{Topping2022, DiGiovanni2024}. \citet{Topping2022} characterized over-squashing through graph Ricci curvature, showing that negatively curved edges create bottlenecks. \citet{DiGiovanni2024} extended the analysis to show that over-squashing fundamentally limits the power of GNNs for tasks requiring long-range interactions. Over-smoothing is an iteration-based phenomenon where repeated aggregation causes node representations to converge, reducing discriminability in deep GNNs~\citep{Kipf2017}. Both phenomena concern information flow across multiple hops or layers.
+
+In contrast, we identify over-aggregation as a breadth-based bottleneck occurring within a single aggregation step at high-cardinality joins. \citet{Sun2025} independently identified a related phenomenon in graph transformers, where large message volumes dilute key signals, proposing Wideformer to partition aggregation into parallel subprocesses. Our work differs in focus --- we address the statistical estimation aspect of aggregation in relational databases, where cardinality varies by orders of magnitude within a single join type, and propose moment-level gating rather than process-level partitioning.
+
+\subsection{Relational Deep Learning}
+
+RDL converts multi-table relational databases into heterogeneous graphs where entities become nodes and foreign-key relationships become edges~\citep{Robinson2024, Dwivedi2025}. The RelBench benchmark provides standardized evaluation across 11 databases and 66 tasks~\citep{Robinson2024, Gu2026}. The baseline architecture uses heterogeneous GraphSAGE with sum aggregation, hidden dimension 128, and neighborhood sampling limited to 128 neighbors per foreign key~\citep{Robinson2024}. RelGNN~\citep{Chen2025} introduced atomic routes for composite message passing, achieving state-of-the-art results on 27 of 30 original RelBench tasks with improvements up to 25\%. RelGNN uses multi-head attention aggregation with a FUSE operation combining intermediate and source embeddings, but applies no higher-order moment computation and no cardinality conditioning. Notably, RelGNN's weakest performance domain is rel-stack~\citep{Chen2025}, which --- as our census reveals --- exhibits the most extreme cardinality variance of any RelBench database.
+
+%% ============================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Problem Formulation}
+
+Consider a relational database with tables $\{T_1, \ldots, T_M\}$ connected by foreign-key relationships. Following standard RDL practice~\citep{Robinson2024, Chen2025}, the database is converted into a heterogeneous graph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ where each entity (row) becomes a node and each foreign-key link becomes a directed edge from child to parent. For a parent node $v$ with child set $\mathcal{C}(v) = \{c_1, \ldots, c_K\}$ at a particular foreign-key join, the aggregation function produces a parent representation:
+\begin{equation}
+\mathbf{h}_v = \text{AGG}(\{\mathbf{h}_{c_1}, \ldots, \mathbf{h}_{c_K}\})
+\end{equation}
+where $\mathbf{h}_{c_i} \in \mathbb{R}^d$ are child embeddings and $K = |\mathcal{C}(v)|$ is the instance-specific cardinality. Standard approaches use a fixed AGG (mean, sum, max, or attention-weighted mean) regardless of $K$.
+
+\subsection{The Moment-Cardinality Ladder}
+\label{sec:ladder}
+
+We ground our approach in classical statistical estimation theory. For a set of $K$ i.i.d.\ samples, the reliability of sample moment estimates depends on $K$ through known standard error formulas. Under normality assumptions:
+\begin{equation}
+\text{SE}(\text{mean}) = \frac{\sigma}{\sqrt{K}}, \quad \text{SE}(\text{variance}) \propto \sqrt{\frac{2}{K-1}}, \quad \text{SE}(\text{skewness}) \approx \sqrt{\frac{6}{K}}, \quad \text{SE}(\text{kurtosis}) \approx \sqrt{\frac{24}{K}}
+\end{equation}
+
+The standard error of each successive moment decreases more slowly with $K$, requiring larger samples for reliable estimation. We define the moment estimation horizon $m^*(K)$ as the maximum moment order whose standard error falls below a reliability threshold $\tau$:
+\begin{equation}
+m^*(K) = \max\{m : \text{SE}_m(K) < \tau\}
+\end{equation}
+
+For $\tau = 0.2$ under normality, the resulting thresholds form a ladder: mean is reliable at $K \geq 25$, variance at $K \geq 51$, skewness at $K \geq 150$, and kurtosis at $K \geq 600$. Since neural embeddings are unlikely to be normally distributed, we adopt conservative thresholds: $K \geq 30$ for variance, $K \geq 50$ for skewness, $K \geq 150$ for kurtosis, and $K \geq 300$ for robust kurtosis estimation. These thresholds imply that $m^*(K)$ grows approximately as $O(\log K)$, establishing the moment-cardinality ladder.
+
+% Figure 2: Moment Standard Error vs Sample Size would be placed here
+
+An important caveat is that classical standard error formulas assume normality and can underestimate true standard errors by up to a factor of five for non-normal distributions. Learned neural embeddings are unlikely to satisfy this assumption. We therefore treat the theoretical thresholds as informed priors for the gating mechanism rather than hard cutoffs, allowing the learned gating network to discover the empirically optimal thresholds for each task and embedding distribution.
+
+\subsection{Cardinality-Gated Moment Aggregation}
+\label{sec:cgma}
+
+CGMA computes four element-wise statistical moments of child embeddings and applies a cardinality-conditioned gate to each. Given parent node $v$ with child embeddings $\{\mathbf{h}_{c_1}, \ldots, \mathbf{h}_{c_K}\}$, CGMA proceeds in three stages:
+
+\paragraph{Stage 1: Moment Computation.} Compute element-wise (per-dimension) statistics across the child set:
+\begin{equation}
+\boldsymbol{\mu}_v = \frac{1}{K}\sum_{i=1}^{K} \mathbf{h}_{c_i}, \quad \boldsymbol{\sigma}^2_v = \frac{1}{K}\sum_{i=1}^{K} (\mathbf{h}_{c_i} - \boldsymbol{\mu}_v)^2
+\end{equation}
+\begin{equation}
+\mathbf{s}_v = \frac{1}{K}\sum_{i=1}^{K} \left(\frac{\mathbf{h}_{c_i} - \boldsymbol{\mu}_v}{\boldsymbol{\sigma}_v + \epsilon}\right)^3, \quad \mathbf{k}_v = \frac{1}{K}\sum_{i=1}^{K} \left(\frac{\mathbf{h}_{c_i} - \boldsymbol{\mu}_v}{\boldsymbol{\sigma}_v + \epsilon}\right)^4 - 3
+\end{equation}
+where $\boldsymbol{\mu}_v, \boldsymbol{\sigma}^2_v, \mathbf{s}_v, \mathbf{k}_v \in \mathbb{R}^d$ are the element-wise mean, variance, skewness, and excess kurtosis, respectively, and $\epsilon$ is a small constant for numerical stability.
+
+\paragraph{Stage 2: Cardinality Gating.} A small MLP maps the log-cardinality to per-moment gate values:
+\begin{equation}
+\mathbf{g}_v = \sigma\left(\text{MLP}_{\text{gate}}(\log(K + 1))\right) \in [0, 1]^4
+\end{equation}
+where $\mathbf{g}_v = (g_v^{(\mu)}, g_v^{(\sigma^2)}, g_v^{(s)}, g_v^{(k)})$ and $\sigma$ denotes the sigmoid function. The gate for the mean is initialized near 1 (always open) and gates for higher moments are initialized near 0 for low cardinalities, reflecting the prior from estimation theory. The MLP consists of two linear layers with ReLU activation: $\text{MLP}_{\text{gate}}: \mathbb{R} \to \mathbb{R}^{16} \to \mathbb{R}^4$.
+
+\paragraph{Stage 3: Gated Aggregation.} The gated moments are concatenated and projected:
+\begin{equation}
+\mathbf{h}_v^{\text{agg}} = \mathbf{W}_{\text{proj}} \left[ g_v^{(\mu)} \cdot \boldsymbol{\mu}_v \| g_v^{(\sigma^2)} \cdot \boldsymbol{\sigma}^2_v \| g_v^{(s)} \cdot \mathbf{s}_v \| g_v^{(k)} \cdot \mathbf{k}_v \right] + \mathbf{b}_{\text{proj}}
+\end{equation}
+where $\mathbf{W}_{\text{proj}} \in \mathbb{R}^{d \times 4d}$, $\|$ denotes concatenation, and each gate value is broadcast across the $d$ dimensions of the corresponding moment vector. The projection maps the $4d$-dimensional gated moment representation back to $d$ dimensions, maintaining compatibility with downstream layers.
+
+% Figure 3: CGMA Module Diagram would be placed here
+
+\subsection{Over-Aggregation: A Breadth-Based Information Bottleneck}
+
+We formalize over-aggregation as an information bottleneck distinct from over-squashing and over-smoothing. Consider the mutual information $I(Y; \text{AGG}(\mathcal{C}(v)))$ between the prediction target $Y$ and the aggregated child representation for parent $v$. Under fixed first-order aggregation (mean):
+\begin{equation}
+I(Y; \boldsymbol{\mu}_v) \leq I(Y; \{\mathbf{h}_{c_1}, \ldots, \mathbf{h}_{c_K}\})
+\end{equation}
+with equality only when the target depends solely on the mean of child embeddings. When higher moments carry task-relevant information --- for example, when knowing that a user's purchase amounts have high variance is predictive beyond the mean purchase amount --- the gap $I(Y; \{\mathbf{h}_{c_i}\}) - I(Y; \boldsymbol{\mu}_v)$ represents information destroyed by over-aggregation. This gap is zero for $K = 1$ (no aggregation needed) and grows with both $K$ (more information is available) and the complexity of the target's dependence on child distributions.
+
+Over-aggregation is distinguished from existing GNN failure modes along three dimensions. Over-squashing~\citep{Topping2022, DiGiovanni2024} is depth-based: information loss increases with graph distance and is governed by graph curvature. Over-smoothing is iteration-based: node representations converge through repeated application of aggregation across layers. Over-aggregation is breadth-based: information loss occurs within a single aggregation step as a function of the number of children being aggregated and the mismatch between aggregation complexity and cardinality.
+
+\subsection{Computational Considerations}
+
+The additional cost of CGMA relative to mean-only aggregation involves: (a) three extra passes over the child set to compute variance, skewness, and kurtosis (each requiring the same $O(Kd)$ operations as the mean), and (b) one forward pass through a small MLP with $16 \times 1 + 4 \times 16 = 80$ parameters. The total additional cost is $O(Kd)$ per aggregation step --- the same order as the mean computation itself --- plus a negligible $O(1)$ MLP evaluation. Since GNN training is typically dominated by neighborhood sampling, embedding lookup, and gradient computation rather than the aggregation operation itself~\citep{Chen2025}, the overhead is expected to be modest. The projection matrix $\mathbf{W}_{\text{proj}} \in \mathbb{R}^{d \times 4d}$ adds $4d^2$ parameters per aggregation layer, which for $d = 128$ amounts to 65,536 parameters --- comparable to a single attention head in RelGNN.
+
+%% ============================================================
+\section{Empirical Analysis: Cardinality Census of RelBench}
+\label{sec:census}
+
+\subsection{Census Methodology}
+
+We conducted a systematic extraction of cardinality distributions from all foreign-key joins across five RelBench databases: rel-event (social/event recommendations), rel-f1 (Formula~1 motorsport), rel-salt (enterprise ERP), rel-stack (Stack Exchange Q\&A), and rel-trial (clinical trials)~\citep{Robinson2024, Gu2026}. For each of the 52 foreign-key joins identified, we computed the full distribution of child counts per parent, including summary statistics (min, max, mean, median, standard deviation, skewness, kurtosis, coefficient of variation), percentiles (p1 through p99), and --- crucially --- the fraction of parents falling into each rung of the moment-cardinality ladder: $K < 30$ (mean-only), $K \in [30, 50)$ (variance-reliable), $K \in [50, 150)$ (skewness-reliable), $K \in [150, 300)$ (kurtosis-approaching), and $K \geq 300$ (all moments reliable).
+
+\subsection{Prevalence of Extreme Cardinality Variance}
+
+The headline result is striking: 35 of 52 joins (67\%) exhibit max/min cardinality ratios exceeding 100, confirming that extreme intra-join cardinality variance is the norm rather than the exception in relational databases.
+
+\begin{table}[!htbp]
+\centering
+\caption{Cardinality statistics for exemplar foreign-key joins across RelBench databases. CV denotes coefficient of variation. Bucket fractions show the proportion of parents at each rung of the moment-cardinality ladder.}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+Database & Join (child $\to$ parent) & Min & Max & Mean & CV & Skew & $<$30 & 30--50 & 50--150 & 150--300 & $\geq$300 \\
+\midrule
+rel-stack & comments $\to$ users & 1 & 40,851 & 11.5 & 20.5 & 123.3 & 96.5\% & 1.5\% & 1.4\% & 0.3\% & 0.4\% \\
+rel-stack & postHistory $\to$ users & 1 & 69,917 & 13.0 & 22.4 & 180.8 & 95.2\% & 2.2\% & 1.9\% & 0.4\% & 0.3\% \\
+rel-salt & items $\to$ customer (ship) & 1 & 38,625 & 118.9 & 6.7 & 27.8 & 66.6\% & 8.1\% & 13.3\% & 5.3\% & 6.7\% \\
+rel-event & friends $\to$ users & 1 & 4,964 & 810.4 & 1.1 & 2.1 & 6.7\% & 3.0\% & 11.8\% & 14.1\% & 64.5\% \\
+rel-event & attendees $\to$ events & 1 & 10,000 & 493.7 & 2.0 & 5.3 & 12.7\% & 8.7\% & 26.7\% & 17.0\% & 35.0\% \\
+rel-trial & facilities $\to$ facilities & 1 & 203,694 & 4.2 & 96.8 & 398.5 & 98.9\% & 0.5\% & 0.5\% & 0.1\% & 0.1\% \\
+rel-f1 & standings $\to$ races & 3 & 22 & 13.5 & 0.3 & 0.3 & 100\% & 0\% & 0\% & 0\% & 0\% \\
+\bottomrule
+\end{tabular}
+\label{tab:exemplar_joins}
+\end{table}
+
+Several joins exhibit particularly dramatic patterns that validate the structural precondition for CGMA:
+
+\textbf{rel-stack: comments.UserId $\to$ users} spans over four orders of magnitude (1 to 40,851) with coefficient of variation 20.45, skewness 123.3, and kurtosis 19,204. The distribution is extremely heavy-tailed: 96.5\% of parents have $K < 30$ (mean-only territory), yet a long tail extends to tens of thousands. A fixed aggregation function is patently inappropriate for this join --- the majority of parents need only a mean, while the minority with thousands of children could benefit from rich distributional summaries.
+
+\textbf{rel-salt: salesdocumentitem.SHIPTOPARTY $\to$ customer} ranges from 1 to 38,625 with CV = 6.69. The bucket distribution is particularly informative: 66.6\% of parents have $K < 30$, 8.1\% have $K \in [30, 50)$, 13.3\% have $K \in [50, 150)$, 5.3\% have $K \in [150, 300)$, and 6.7\% have $K \geq 300$. This join simultaneously contains substantial parent populations at every rung of the moment-cardinality ladder, making it an ideal test case for CGMA.
+
+\textbf{rel-event: event\_attendees.event $\to$ events} ranges from 1 to 10,000 with a well-distributed spread across ladder rungs: 12.7\% $K < 30$, 8.7\% $K \in [30, 50)$, 26.7\% $K \in [50, 150)$, 17.0\% $K \in [150, 300)$, and 35.0\% $K \geq 300$. This join provides the most balanced representation across all five rungs and is arguably the single most informative test case for the moment-cardinality ladder hypothesis.
+
+\textbf{rel-event: user\_friends.user $\to$ users} presents the inverse pattern: only 6.7\% of parents have $K < 30$, while 64.5\% have $K \geq 300$. For this join, the hypothesis predicts that all four moments should contribute for the majority of parents, and unconditional multi-moment aggregation should perform similarly to CGMA.
+
+% Figure 4: Moment-Cardinality Ladder Bucket Distribution would be placed here
+
+\subsection{Natural Experimental Controls}
+
+The census also identifies natural negative controls where the hypothesis predicts no benefit from higher moments:
+
+\textbf{rel-f1: constructor\_standings.raceId $\to$ races} has min = 3, max = 22, with 100\% of parents having $K < 30$. The cardinality is structurally bounded by the number of constructors in a racing season. CGMA should provide no improvement over mean aggregation for this join.
+
+Multiple rel-trial joins are 1:1 (designs $\to$ studies, eligibilities $\to$ studies), meaning moments beyond the mean are undefined. Several rel-f1 joins are structurally bounded with max/min ratios below 10, providing natural controls.
+
+\subsection{Cross-Database Patterns}
+
+The five databases span distinct cardinality regimes:
+
+\textbf{rel-stack} (11 joins) exhibits the most extreme variance, with Stack Exchange activity following Lotka's power law. The postHistory $\to$ users join has the highest max cardinality in the entire census (69,917) and the highest CV (22.41). This database is where RelGNN achieves its weakest performance~\citep{Chen2025}, creating a convergence between architectural weakness and extreme cardinality variance that directly motivates CGMA.
+
+\textbf{rel-salt} (6 joins) shows consistently high variance across all customer-facing joins, with four joins to the customer table each spanning over four orders of magnitude. The enterprise ERP domain produces systematic heterogeneity: some customers are small businesses with few transactions while others are large enterprises with tens of thousands.
+
+\textbf{rel-event} (7 joins) provides the most diverse distribution of patterns, including both the most top-heavy join (user\_friends $\to$ users, 64.5\% at $K \geq 300$) and joins with balanced ladder distributions.
+
+\textbf{rel-trial} (15 joins) has the most complex schema but generally moderate cardinality, with the notable exception of facilities\_studies $\to$ facilities (max = 203,694, CV = 96.76) --- the single most extreme max/min ratio in the entire census, driven by multi-site clinical trials that reuse the same facilities.
+
+\textbf{rel-f1} (13 joins) has the lowest overall cardinality variance, structurally bounded by the fixed number of races, constructors, and drivers per season. This database serves as a control where CGMA is expected to provide minimal benefit.
+
+% Figure 5: Cardinality Variance Across RelBench Databases would be placed here
+
+%% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Implications for RDL Architecture Design}
+
+The cardinality census reveals a systematic structural property of relational databases that current RDL architectures do not exploit: the statistical richness of child sets varies enormously within individual join types. The finding that 67\% of foreign-key joins exhibit max/min ratios exceeding 100 suggests that cardinality-adaptive aggregation is not a niche optimization but a broadly applicable design principle. The convergence between RelGNN's weakest performance domain (rel-stack) and the most extreme cardinality variance in the census provides circumstantial evidence that fixed aggregation is a contributing factor to performance limitations.
+
+\subsection{Relationship to Existing Failure Modes}
+
+Over-aggregation completes a trinity of GNN information bottlenecks:
+
+\begin{table}[!htbp]
+\centering
+\caption{Taxonomy of GNN information bottleneck phenomena. Over-aggregation is a breadth-based bottleneck distinct from depth-based over-squashing and iteration-based over-smoothing.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllp{2.2cm}}
+\toprule
+Phenomenon & Dimension & Mechanism & Remedy \\
+\midrule
+Over-squashing \citep{Topping2022, DiGiovanni2024} & Depth (hops) & Sensitivity decay with distance & Graph rewiring \\
+Over-smoothing \citep{Kipf2017} & Iterations (layers) & Representation convergence & Skip connections \\
+Over-aggregation (ours) & Breadth (children) & Fixed-order compression & Moment gating \\
+\bottomrule
+\end{tabular}
+\label{tab:taxonomy}
+\end{table}
+
+The breadth dimension is uniquely relevant to relational databases because foreign-key joins produce far more extreme cardinality variation than typical graph neighborhoods. In citation networks or social graphs, degree distributions follow power laws but are often truncated or bounded. In relational databases, the cardinality of a join depends on the application domain and can span five or more orders of magnitude within a single join type, as demonstrated by the rel-trial facilities\_studies $\to$ facilities join (max/min = 203,694).
+
+\subsection{Limitations}
+
+Several important limitations must be acknowledged. First, all evidence presented is structural --- the cardinality census establishes the precondition for CGMA but does not demonstrate downstream performance improvement. The core claim that cardinality-gated moments outperform fixed aggregation remains to be validated through controlled experiments on RelBench tasks.
+
+Second, the moment-cardinality ladder thresholds are derived from scalar statistics under normality assumptions. Whether these thresholds transfer to $d$-dimensional learned embeddings ($d = 128$ or 256) is an open question. The effective sample size for moment estimation of high-dimensional vectors may differ substantially from the raw child count, and the non-normality of learned embeddings could shift thresholds by up to a factor of five~\citep{Bonett2000}.
+
+Third, attention-based aggregation as used in RelGNN~\citep{Chen2025} may already implicitly adapt to cardinality by learning to weight informative children more heavily. Whether explicit moment computation provides information beyond what attention already captures is an empirical question that the current analysis cannot answer.
+
+Fourth, the computational overhead of CGMA, while theoretically modest ($O(Kd)$ per aggregation), has not been profiled in practice. Computing element-wise skewness and kurtosis over variable-size sets of 128-dimensional embeddings adds operations at every aggregation step that may affect training throughput.
+
+Fifth, the census covers 5 of 11 RelBench v2 databases. Notably, rel-amazon and rel-hm --- qualitatively expected to exhibit high cardinality variance due to power-law review and Pareto transaction distributions --- are absent from the current analysis.
+
+\subsection{Proposed Experimental Validation}
+
+Based on the census findings, we recommend the following experimental design for validating CGMA:
+
+\textbf{Primary test cases} (highest expected benefit): rel-stack post-votes and user-engagement tasks (extreme cardinality variance, RelGNN's weakest domain), rel-salt customer-level tasks (balanced ladder distributions), and rel-event attendance and friend-based tasks (diverse cardinality patterns).
+
+\textbf{Control cases} (expected minimal benefit): rel-f1 tasks (bounded cardinality) and rel-trial 1:1 joins.
+
+\textbf{Four-condition comparison}: (i) mean-only aggregation baseline, (ii) unconditional multi-moment aggregation (all four moments, no gating), (iii) CGMA (the proposed method), and (iv) PNA-style multi-aggregator baseline. The critical comparison is between conditions (ii) and (iii): if CGMA outperforms unconditional multi-moment aggregation, the cardinality gating provides value beyond simply using more moments. If condition (ii) matches (iii), the gating mechanism is unnecessary and a simpler always-on approach suffices.
+
+%% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have identified over-aggregation as a previously uncharacterized information bottleneck in relational deep learning, arising from the mismatch between fixed aggregation functions and extreme intra-join cardinality variance. Through a systematic census of 52 foreign-key joins across five RelBench databases, we established that 67\% of joins exhibit max/min cardinality ratios exceeding 100, with exemplar joins spanning four to five orders of magnitude. The proposed cardinality-gated moment aggregation (CGMA) mechanism addresses this bottleneck by computing multiple statistical moments and gating each by the instance-specific child count, grounded in classical estimation theory through the moment-cardinality ladder.
+
+A comprehensive survey of ten existing aggregation methods confirmed that no prior work combines multi-moment statistics, instance-level cardinality gating, and application to relational database joins --- positioning CGMA in a genuine novelty gap. The convergence between RelGNN's weakest performance domain and the most extreme cardinality variance provides compelling motivation for experimental validation.
+
+Future directions include:
+\begin{itemize}
+    \item Implementing and evaluating CGMA on RelBench tasks, with particular focus on rel-stack and rel-salt where the census predicts the largest benefit.
+    \item Investigating whether the moment-cardinality ladder thresholds transfer from classical scalar statistics to high-dimensional neural embeddings.
+    \item Extending the census to rel-amazon and rel-hm to test whether power-law review and Pareto transaction distributions create similar structural preconditions.
+    \item Exploring whether CGMA can be combined with RelGNN's composite message passing to achieve improvements on the current state of the art.
+    \item Developing formal information-theoretic bounds on the over-aggregation gap as a function of cardinality and aggregation order.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

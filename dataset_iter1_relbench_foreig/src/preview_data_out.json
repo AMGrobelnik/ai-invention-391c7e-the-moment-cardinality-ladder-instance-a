@@ -1,0 +1,155 @@
+{
+  "metadata": {
+    "description": "RelBench Foreign-Key Join Cardinality Distribution Dataset",
+    "source": "RelBench v2.1.1 (relbench.stanford.edu)",
+    "extraction_date": "2026-03-08",
+    "total_examples": 52,
+    "total_datasets": 5,
+    "domains": {
+      "rel-f1": "Formula 1 motorsport",
+      "rel-event": "Event/social recommendations",
+      "rel-trial": "Clinical trials",
+      "rel-stack": "Stack Exchange Q&A",
+      "rel-salt": "Enterprise resource planning"
+    },
+    "statistics_computed": [
+      "min",
+      "max",
+      "mean"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "rel-event",
+      "examples": [
+        {
+          "input": "FK join: event_interest.event -> events in rel-event. Child table has 14135 rows referencing 8119 distinct parents (of 2459811 total). Compute the cardinality distribution statistics.",
+          "output": "{\"min\": 1, \"max\": 242, \"mean\": 1.741, \"median\": 1.0, \"std\": 5.2106, \"skewness\": 24.3587, \"kurtosis\": 855.7222, \"cv\": 2.9929, \"max_min_ratio\": 242.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 1.0, \"p95\"...",
+          "metadata_fold": 0,
+          "metadata_dataset": "rel-event",
+          "metadata_child_table": "event_interest",
+          "metadata_parent_table": "events",
+          "metadata_fk_column": "event",
+          "metadata_pk_column": "event_id",
+          "metadata_row_index": 0,
+          "metadata_task_type": "cardinality_distribution",
+          "metadata_spans_2oom": true
+        },
+        {
+          "input": "FK join: event_interest.user -> users in rel-event. Child table has 14978 rows referencing 1979 distinct parents (of 37143 total). Compute the cardinality distribution statistics.",
+          "output": "{\"min\": 4, \"max\": 85, \"mean\": 7.5685, \"median\": 6.0, \"std\": 4.3513, \"skewness\": 6.9957, \"kurtosis\": 80.0968, \"cv\": 0.5749, \"max_min_ratio\": 21.25, \"p1\": 4.0, \"p5\": 5.0, \"p25\": 6.0, \"p75\": 8.0, \"p95\": ...",
+          "metadata_fold": 0,
+          "metadata_dataset": "rel-event",
+          "metadata_child_table": "event_interest",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "user",
+          "metadata_pk_column": "user_id",
+          "metadata_row_index": 1,
+          "metadata_task_type": "cardinality_distribution",
+          "metadata_spans_2oom": false
+        },
+        {
+          "input": "FK join: user_friends.user -> users in rel-event. Child table has 29992560 rows referencing 37011 distinct parents (of 37143 total). Compute the cardinality distribution statistics.",
+          "output": "{\"min\": 1, \"max\": 4964, \"mean\": 810.3688, \"median\": 496.0, \"std\": 927.6595, \"skewness\": 2.0822, \"kurtosis\": 4.7266, \"cv\": 1.1447, \"max_min_ratio\": 4964.0, \"p1\": 1.0, \"p5\": 20.0, \"p25\": 185.0, \"p75\": 1...",
+          "metadata_fold": 0,
+          "metadata_dataset": "rel-event",
+          "metadata_child_table": "user_friends",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "user",
+          "metadata_pk_column": "user_id",
+          "metadata_row_index": 2,
+          "metadata_task_type": "cardinality_distribution",
+          "metadata_spans_2oom": true
+        }
+      ]
+    },
+    {
+      "dataset": "rel-f1",
+      "examples": [
+        {
+          "input": "FK join: races.circuitId -> circuits in rel-f1. Child table has 820 rows referencing 66 distinct parents (of 77 total). Compute the cardinality distribution statistics.",
+          "output": "{\"min\": 1, \"max\": 59, \"mean\": 12.4242, \"median\": 7.0, \"std\": 13.4725, \"skewness\": 1.638, \"kurtosis\": 2.5801, \"cv\": 1.0844, \"max_min_ratio\": 59.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 2.0, \"p75\": 19.0, \"p95\": ...",
+          "metadata_fold": 0,
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "races",
+          "metadata_parent_table": "circuits",
+          "metadata_fk_column": "circuitId",
+          "metadata_pk_column": "circuitId",
+          "metadata_row_index": 7,
+          "metadata_task_type": "cardinality_distribution",
+          "metadata_spans_2oom": false
+        },
+        {
+          "input": "FK join: constructor_standings.raceId -> races in rel-f1. Child table has 10170 rows referencing 756 distinct parents (of 820 total). Compute the cardinality distribution statistics.",
+          "output": "{\"min\": 3, \"max\": 22, \"mean\": 13.4524, \"median\": 13.0, \"std\": 3.4758, \"skewness\": 0.2864, \"kurtosis\": -0.8794, \"cv\": 0.2584, \"max_min_ratio\": 7.3333, \"p1\": 7.0, \"p5\": 9.0, \"p25\": 11.0, \"p75\": 16.0, \"p...",
+          "metadata_fold": 0,
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "constructor_standings",
+          "metadata_parent_table": "races",
+          "metadata_fk_column": "raceId",
+          "metadata_pk_column": "raceId",
+          "metadata_row_index": 8,
+          "metadata_task_type": "cardinality_distribution",
+          "metadata_spans_2oom": false
+        },
+        {
+          "input": "FK join: constructor_standings.constructorId -> constructors in rel-f1. Child table has 10170 rows referencing 147 distinct parents (of 211 total). Compute the cardinality distribution statistics.",
+          "output": "{\"min\": 1, \"max\": 753, \"mean\": 69.1837, \"median\": 24.0, \"std\": 116.9183, \"skewness\": 3.3267, \"kurtosis\": 12.9465, \"cv\": 1.69, \"max_min_ratio\": 753.0, \"p1\": 1.0, \"p5\": 3.0, \"p25\": 10.5, \"p75\": 71.5, \"p...",
+          "metadata_fold": 0,
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "constructor_standings",
+          "metadata_parent_table": "constructors",
+          "metadata_fk_column": "constructorId",
+          "metadata_pk_column": "constructorId",
+          "metadata_row_index": 9,
+          "metadata_task_type": "cardinality_distribution",
+          "metadata_spans_2oom": true
+        }
+      ]
+    },
+    {
+      "dataset": "rel-salt",
+      "examples": [
+        {
+          "input": "FK join: salesdocumentitem.SALESDOCUMENT -> salesdocument in rel-salt. Child table has 1916685 rows referencing 411966 distinct parents (of 411966 total). Compute the cardinality distribution statisti...",
+          "output": "{\"min\": 1, \"max\": 525, \"mean\": 4.6525, \"median\": 2.0, \"std\": 10.5053, \"skewness\": 6.9537, \"kurtosis\": 84.7869, \"cv\": 2.258, \"max_min_ratio\": 525.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 3.0, \"p95\":...",
+          "metadata_fold": 0,
+          "metadata_dataset": "rel-salt",
+          "metadata_child_table": "salesdocumentitem",
+          "metadata_parent_table": "salesdocument",
+          "metadata_fk_column": "SALESDOCUMENT",
+          "metadata_pk_column": "SALESDOCUMENT",
+          "metadata_row_index": 20,
+          "metadata_task_type": "cardinality_distribution",
+          "metadata_spans_2oom": true
+        },
+        {
+          "input": "FK join: salesdocumentitem.SOLDTOPARTY -> customer in rel-salt. Child table has 1916685 rows referencing 13155 distinct parents (of 139607 total). Compute the cardinality distribution statistics.",
+          "output": "{\"min\": 1, \"max\": 25677, \"mean\": 145.7001, \"median\": 14.0, \"std\": 662.3004, \"skewness\": 15.1244, \"kurtosis\": 370.7968, \"cv\": 4.5456, \"max_min_ratio\": 25677.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 4.0, \"p75\": ...",
+          "metadata_fold": 0,
+          "metadata_dataset": "rel-salt",
+          "metadata_child_table": "salesdocumentitem",
+          "metadata_parent_table": "customer",
+          "metadata_fk_column": "SOLDTOPARTY",
+          "metadata_pk_column": "CUSTOMER",
+          "metadata_row_index": 21,
+          "metadata_task_type": "cardinality_distribution",
+          "metadata_spans_2oom": true
+        },
+        {
+          "input": "FK join: salesdocumentitem.SHIPTOPARTY -> customer in rel-salt. Child table has 1916685 rows referencing 16115 distinct parents (of 139607 total). Compute the cardinality distribution statistics.",
+          "output": "{\"min\": 1, \"max\": 38625, \"mean\": 118.9379, \"median\": 12.0, \"std\": 795.5439, \"skewness\": 27.75, \"kurtosis\": 1035.1568, \"cv\": 6.6887, \"max_min_ratio\": 38625.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 3.0, \"p75\": 5...",
+          "metadata_fold": 0,
+          "metadata_dataset": "rel-salt",
+          "metadata_child_table": "salesdocumentitem",
+          "metadata_parent_table": "customer",
+          "metadata_fk_column": "SHIPTOPARTY",
+          "metadata_pk_column": "CUSTOMER",
+          "metadata_row_index": 22,
+          "metadata_task_type": "cardinality_distribution",
+          "metadata_spans_2oom": true
+        }
+      ]
+    }
+  ]
+}

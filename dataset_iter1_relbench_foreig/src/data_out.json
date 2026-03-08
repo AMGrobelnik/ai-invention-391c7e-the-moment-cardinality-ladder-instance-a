@@ -1,0 +1,466 @@
+{
+  "metadata": {
+    "description": "RelBench Foreign-Key Join Cardinality Distribution Dataset",
+    "source": "RelBench v2.1.1 (relbench.stanford.edu)",
+    "extraction_date": "2026-03-08",
+    "statistics_per_join": [
+      "min",
+      "max",
+      "mean",
+      "median",
+      "std",
+      "skewness",
+      "kurtosis",
+      "cv",
+      "max_min_ratio",
+      "p1",
+      "p5",
+      "p25",
+      "p75",
+      "p95",
+      "p99",
+      "frac_K_lt_30",
+      "frac_K_30_50",
+      "frac_K_50_150",
+      "frac_K_150_300",
+      "frac_K_gte_300",
+      "spans_2_orders_of_magnitude"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "rel-event",
+      "examples": [
+        {
+          "input": "rel-event/event_interest.event -> events",
+          "output": "{\"dataset\": \"rel-event\", \"child_table\": \"event_interest\", \"parent_table\": \"events\", \"fk_column\": \"event\", \"pk_column\": \"event_id\", \"num_parents_with_children\": 8119, \"num_parents_without_children\": 2451692, \"num_parents_total\": 2459811, \"total_children\": 14135, \"min\": 1, \"max\": 242, \"mean\": 1.741, \"median\": 1.0, \"std\": 5.2106, \"skewness\": 24.3587, \"kurtosis\": 855.7222, \"cv\": 2.9929, \"max_min_ratio\": 242.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 1.0, \"p95\": 4.0, \"p99\": 13.0, \"frac_K_lt_30\": 0.995689, \"frac_K_30_50\": 0.002587, \"frac_K_50_150\": 0.001478, \"frac_K_150_300\": 0.000246, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-event",
+          "metadata_child_table": "event_interest",
+          "metadata_parent_table": "events",
+          "metadata_fk_column": "event"
+        },
+        {
+          "input": "rel-event/event_interest.user -> users",
+          "output": "{\"dataset\": \"rel-event\", \"child_table\": \"event_interest\", \"parent_table\": \"users\", \"fk_column\": \"user\", \"pk_column\": \"user_id\", \"num_parents_with_children\": 1979, \"num_parents_without_children\": 35164, \"num_parents_total\": 37143, \"total_children\": 14978, \"min\": 4, \"max\": 85, \"mean\": 7.5685, \"median\": 6.0, \"std\": 4.3513, \"skewness\": 6.9957, \"kurtosis\": 80.0968, \"cv\": 0.5749, \"max_min_ratio\": 21.25, \"p1\": 4.0, \"p5\": 5.0, \"p25\": 6.0, \"p75\": 8.0, \"p95\": 14.0, \"p99\": 25.0, \"frac_K_lt_30\": 0.994947, \"frac_K_30_50\": 0.004042, \"frac_K_50_150\": 0.001011, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-event",
+          "metadata_child_table": "event_interest",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "user"
+        },
+        {
+          "input": "rel-event/user_friends.user -> users",
+          "output": "{\"dataset\": \"rel-event\", \"child_table\": \"user_friends\", \"parent_table\": \"users\", \"fk_column\": \"user\", \"pk_column\": \"user_id\", \"num_parents_with_children\": 37011, \"num_parents_without_children\": 132, \"num_parents_total\": 37143, \"total_children\": 29992560, \"min\": 1, \"max\": 4964, \"mean\": 810.3688, \"median\": 496.0, \"std\": 927.6595, \"skewness\": 2.0822, \"kurtosis\": 4.7266, \"cv\": 1.1447, \"max_min_ratio\": 4964.0, \"p1\": 1.0, \"p5\": 20.0, \"p25\": 185.0, \"p75\": 1079.0, \"p95\": 2807.5, \"p99\": 4559.0, \"frac_K_lt_30\": 0.067061, \"frac_K_30_50\": 0.02991, \"frac_K_50_150\": 0.117911, \"frac_K_150_300\": 0.140526, \"frac_K_gte_300\": 0.644592, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-event",
+          "metadata_child_table": "user_friends",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "user"
+        },
+        {
+          "input": "rel-event/user_friends.friend -> users",
+          "output": "{\"dataset\": \"rel-event\", \"child_table\": \"user_friends\", \"parent_table\": \"users\", \"fk_column\": \"friend\", \"pk_column\": \"user_id\", \"num_parents_with_children\": 28224, \"num_parents_without_children\": 8919, \"num_parents_total\": 37143, \"total_children\": 215444, \"min\": 1, \"max\": 144, \"mean\": 7.6334, \"median\": 4.0, \"std\": 10.1474, \"skewness\": 4.0502, \"kurtosis\": 25.1916, \"cv\": 1.3294, \"max_min_ratio\": 144.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 2.0, \"p75\": 9.0, \"p95\": 25.0, \"p99\": 53.0, \"frac_K_lt_30\": 0.964073, \"frac_K_30_50\": 0.024341, \"frac_K_50_150\": 0.011586, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-event",
+          "metadata_child_table": "user_friends",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "friend"
+        },
+        {
+          "input": "rel-event/event_attendees.event -> events",
+          "output": "{\"dataset\": \"rel-event\", \"child_table\": \"event_attendees\", \"parent_table\": \"events\", \"fk_column\": \"event\", \"pk_column\": \"event_id\", \"num_parents_with_children\": 17076, \"num_parents_without_children\": 2442735, \"num_parents_total\": 2459811, \"total_children\": 8430002, \"min\": 1, \"max\": 10000, \"mean\": 493.6755, \"median\": 161.0, \"std\": 992.8647, \"skewness\": 5.2625, \"kurtosis\": 37.5521, \"cv\": 2.0112, \"max_min_ratio\": 10000.0, \"p1\": 1.0, \"p5\": 14.0, \"p25\": 59.0, \"p75\": 473.0, \"p95\": 2019.25, \"p99\": 4746.75, \"frac_K_lt_30\": 0.126552, \"frac_K_30_50\": 0.087081, \"frac_K_50_150\": 0.266749, \"frac_K_150_300\": 0.16977, \"frac_K_gte_300\": 0.349848, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-event",
+          "metadata_child_table": "event_attendees",
+          "metadata_parent_table": "events",
+          "metadata_fk_column": "event"
+        },
+        {
+          "input": "rel-event/event_attendees.user_id -> users",
+          "output": "{\"dataset\": \"rel-event\", \"child_table\": \"event_attendees\", \"parent_table\": \"users\", \"fk_column\": \"user_id\", \"pk_column\": \"user_id\", \"num_parents_with_children\": 9257, \"num_parents_without_children\": 27886, \"num_parents_total\": 37143, \"total_children\": 49822, \"min\": 1, \"max\": 669, \"mean\": 5.3821, \"median\": 1.0, \"std\": 22.9336, \"skewness\": 13.639, \"kurtosis\": 248.8726, \"cv\": 4.2611, \"max_min_ratio\": 669.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 3.0, \"p95\": 14.0, \"p99\": 85.88, \"frac_K_lt_30\": 0.973101, \"frac_K_30_50\": 0.009182, \"frac_K_50_150\": 0.013179, \"frac_K_150_300\": 0.003241, \"frac_K_gte_300\": 0.001296, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-event",
+          "metadata_child_table": "event_attendees",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "user_id"
+        },
+        {
+          "input": "rel-event/events.user_id -> users",
+          "output": "{\"dataset\": \"rel-event\", \"child_table\": \"events\", \"parent_table\": \"users\", \"fk_column\": \"user_id\", \"pk_column\": \"user_id\", \"num_parents_with_children\": 453, \"num_parents_without_children\": 36690, \"num_parents_total\": 37143, \"total_children\": 945, \"min\": 1, \"max\": 34, \"mean\": 2.0861, \"median\": 1.0, \"std\": 3.0691, \"skewness\": 5.7213, \"kurtosis\": 42.5368, \"cv\": 1.4712, \"max_min_ratio\": 34.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 6.4, \"p99\": 17.48, \"frac_K_lt_30\": 0.997792, \"frac_K_30_50\": 0.002208, \"frac_K_50_150\": 0.0, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-event",
+          "metadata_child_table": "events",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "user_id"
+        }
+      ]
+    },
+    {
+      "dataset": "rel-f1",
+      "examples": [
+        {
+          "input": "rel-f1/races.circuitId -> circuits",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"races\", \"parent_table\": \"circuits\", \"fk_column\": \"circuitId\", \"pk_column\": \"circuitId\", \"num_parents_with_children\": 66, \"num_parents_without_children\": 11, \"num_parents_total\": 77, \"total_children\": 820, \"min\": 1, \"max\": 59, \"mean\": 12.4242, \"median\": 7.0, \"std\": 13.4725, \"skewness\": 1.638, \"kurtosis\": 2.5801, \"cv\": 1.0844, \"max_min_ratio\": 59.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 2.0, \"p75\": 19.0, \"p95\": 41.0, \"p99\": 57.05, \"frac_K_lt_30\": 0.878788, \"frac_K_30_50\": 0.090909, \"frac_K_50_150\": 0.030303, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "races",
+          "metadata_parent_table": "circuits",
+          "metadata_fk_column": "circuitId"
+        },
+        {
+          "input": "rel-f1/constructor_standings.raceId -> races",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"constructor_standings\", \"parent_table\": \"races\", \"fk_column\": \"raceId\", \"pk_column\": \"raceId\", \"num_parents_with_children\": 756, \"num_parents_without_children\": 64, \"num_parents_total\": 820, \"total_children\": 10170, \"min\": 3, \"max\": 22, \"mean\": 13.4524, \"median\": 13.0, \"std\": 3.4758, \"skewness\": 0.2864, \"kurtosis\": -0.8794, \"cv\": 0.2584, \"max_min_ratio\": 7.3333, \"p1\": 7.0, \"p5\": 9.0, \"p25\": 11.0, \"p75\": 16.0, \"p95\": 19.0, \"p99\": 20.0, \"frac_K_lt_30\": 1.0, \"frac_K_30_50\": 0.0, \"frac_K_50_150\": 0.0, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "constructor_standings",
+          "metadata_parent_table": "races",
+          "metadata_fk_column": "raceId"
+        },
+        {
+          "input": "rel-f1/constructor_standings.constructorId -> constructors",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"constructor_standings\", \"parent_table\": \"constructors\", \"fk_column\": \"constructorId\", \"pk_column\": \"constructorId\", \"num_parents_with_children\": 147, \"num_parents_without_children\": 64, \"num_parents_total\": 211, \"total_children\": 10170, \"min\": 1, \"max\": 753, \"mean\": 69.1837, \"median\": 24.0, \"std\": 116.9183, \"skewness\": 3.3267, \"kurtosis\": 12.9465, \"cv\": 1.69, \"max_min_ratio\": 753.0, \"p1\": 1.0, \"p5\": 3.0, \"p25\": 10.5, \"p75\": 71.5, \"p95\": 309.6, \"p99\": 590.88, \"frac_K_lt_30\": 0.52381, \"frac_K_30_50\": 0.136054, \"frac_K_50_150\": 0.231293, \"frac_K_150_300\": 0.054422, \"frac_K_gte_300\": 0.054422, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "constructor_standings",
+          "metadata_parent_table": "constructors",
+          "metadata_fk_column": "constructorId"
+        },
+        {
+          "input": "rel-f1/standings.raceId -> races",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"standings\", \"parent_table\": \"races\", \"fk_column\": \"raceId\", \"pk_column\": \"raceId\", \"num_parents_with_children\": 820, \"num_parents_without_children\": 0, \"num_parents_total\": 820, \"total_children\": 28115, \"min\": 7, \"max\": 108, \"mean\": 34.2866, \"median\": 30.0, \"std\": 16.5909, \"skewness\": 1.8149, \"kurtosis\": 3.5086, \"cv\": 0.4839, \"max_min_ratio\": 15.4286, \"p1\": 10.19, \"p5\": 19.0, \"p25\": 23.0, \"p75\": 39.0, \"p95\": 75.0, \"p99\": 93.81, \"frac_K_lt_30\": 0.484146, \"frac_K_30_50\": 0.389024, \"frac_K_50_150\": 0.126829, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "standings",
+          "metadata_parent_table": "races",
+          "metadata_fk_column": "raceId"
+        },
+        {
+          "input": "rel-f1/standings.driverId -> drivers",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"standings\", \"parent_table\": \"drivers\", \"fk_column\": \"driverId\", \"pk_column\": \"driverId\", \"num_parents_with_children\": 799, \"num_parents_without_children\": 58, \"num_parents_total\": 857, \"total_children\": 28115, \"min\": 1, \"max\": 270, \"mean\": 35.1877, \"median\": 16.0, \"std\": 45.5684, \"skewness\": 2.3363, \"kurtosis\": 5.7246, \"cv\": 1.295, \"max_min_ratio\": 270.0, \"p1\": 1.0, \"p5\": 2.0, \"p25\": 8.0, \"p75\": 43.0, \"p95\": 144.0, \"p99\": 215.02, \"frac_K_lt_30\": 0.643304, \"frac_K_30_50\": 0.14393, \"frac_K_50_150\": 0.165207, \"frac_K_150_300\": 0.047559, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "standings",
+          "metadata_parent_table": "drivers",
+          "metadata_fk_column": "driverId"
+        },
+        {
+          "input": "rel-f1/constructor_results.raceId -> races",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"constructor_results\", \"parent_table\": \"races\", \"fk_column\": \"raceId\", \"pk_column\": \"raceId\", \"num_parents_with_children\": 757, \"num_parents_without_children\": 63, \"num_parents_total\": 820, \"total_children\": 9408, \"min\": 2, \"max\": 20, \"mean\": 12.428, \"median\": 11.0, \"std\": 3.3789, \"skewness\": 0.196, \"kurtosis\": -0.4098, \"cv\": 0.2719, \"max_min_ratio\": 10.0, \"p1\": 5.0, \"p5\": 7.0, \"p25\": 10.0, \"p75\": 15.0, \"p95\": 18.0, \"p99\": 20.0, \"frac_K_lt_30\": 1.0, \"frac_K_30_50\": 0.0, \"frac_K_50_150\": 0.0, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "constructor_results",
+          "metadata_parent_table": "races",
+          "metadata_fk_column": "raceId"
+        },
+        {
+          "input": "rel-f1/constructor_results.constructorId -> constructors",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"constructor_results\", \"parent_table\": \"constructors\", \"fk_column\": \"constructorId\", \"pk_column\": \"constructorId\", \"num_parents_with_children\": 163, \"num_parents_without_children\": 48, \"num_parents_total\": 211, \"total_children\": 9408, \"min\": 1, \"max\": 741, \"mean\": 57.7178, \"median\": 14.0, \"std\": 112.8523, \"skewness\": 3.4772, \"kurtosis\": 14.0747, \"cv\": 1.9552, \"max_min_ratio\": 741.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 2.0, \"p75\": 58.0, \"p95\": 292.9, \"p99\": 570.68, \"frac_K_lt_30\": 0.619632, \"frac_K_30_50\": 0.110429, \"frac_K_50_150\": 0.171779, \"frac_K_150_300\": 0.04908, \"frac_K_gte_300\": 0.04908, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "constructor_results",
+          "metadata_parent_table": "constructors",
+          "metadata_fk_column": "constructorId"
+        },
+        {
+          "input": "rel-f1/qualifying.raceId -> races",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"qualifying\", \"parent_table\": \"races\", \"fk_column\": \"raceId\", \"pk_column\": \"raceId\", \"num_parents_with_children\": 189, \"num_parents_without_children\": 631, \"num_parents_total\": 820, \"total_children\": 4082, \"min\": 18, \"max\": 28, \"mean\": 21.5979, \"median\": 22.0, \"std\": 1.9779, \"skewness\": 1.1183, \"kurtosis\": 0.5804, \"cv\": 0.0916, \"max_min_ratio\": 1.5556, \"p1\": 19.76, \"p5\": 20.0, \"p25\": 20.0, \"p75\": 22.0, \"p95\": 26.0, \"p99\": 26.0, \"frac_K_lt_30\": 1.0, \"frac_K_30_50\": 0.0, \"frac_K_50_150\": 0.0, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "qualifying",
+          "metadata_parent_table": "races",
+          "metadata_fk_column": "raceId"
+        },
+        {
+          "input": "rel-f1/qualifying.driverId -> drivers",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"qualifying\", \"parent_table\": \"drivers\", \"fk_column\": \"driverId\", \"pk_column\": \"driverId\", \"num_parents_with_children\": 117, \"num_parents_without_children\": 740, \"num_parents_total\": 857, \"total_children\": 4082, \"min\": 1, \"max\": 189, \"mean\": 34.8889, \"median\": 17.0, \"std\": 40.9444, \"skewness\": 1.7705, \"kurtosis\": 2.6803, \"cv\": 1.1736, \"max_min_ratio\": 189.0, \"p1\": 1.0, \"p5\": 2.0, \"p25\": 7.0, \"p75\": 48.0, \"p95\": 126.4, \"p99\": 163.4, \"frac_K_lt_30\": 0.641026, \"frac_K_30_50\": 0.111111, \"frac_K_50_150\": 0.222222, \"frac_K_150_300\": 0.025641, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "qualifying",
+          "metadata_parent_table": "drivers",
+          "metadata_fk_column": "driverId"
+        },
+        {
+          "input": "rel-f1/qualifying.constructorId -> constructors",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"qualifying\", \"parent_table\": \"constructors\", \"fk_column\": \"constructorId\", \"pk_column\": \"constructorId\", \"num_parents_with_children\": 32, \"num_parents_without_children\": 179, \"num_parents_total\": 211, \"total_children\": 4082, \"min\": 8, \"max\": 378, \"mean\": 127.5625, \"median\": 80.0, \"std\": 109.8735, \"skewness\": 1.1534, \"kurtosis\": 0.3604, \"cv\": 0.8613, \"max_min_ratio\": 47.25, \"p1\": 14.2, \"p5\": 29.1, \"p25\": 40.0, \"p75\": 192.75, \"p95\": 378.0, \"p99\": 378.0, \"frac_K_lt_30\": 0.0625, \"frac_K_30_50\": 0.25, \"frac_K_50_150\": 0.40625, \"frac_K_150_300\": 0.1875, \"frac_K_gte_300\": 0.09375, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "qualifying",
+          "metadata_parent_table": "constructors",
+          "metadata_fk_column": "constructorId"
+        },
+        {
+          "input": "rel-f1/results.raceId -> races",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"results\", \"parent_table\": \"races\", \"fk_column\": \"raceId\", \"pk_column\": \"raceId\", \"num_parents_with_children\": 820, \"num_parents_without_children\": 0, \"num_parents_total\": 820, \"total_children\": 20323, \"min\": 10, \"max\": 55, \"mean\": 24.7841, \"median\": 24.0, \"std\": 5.238, \"skewness\": 0.7601, \"kurtosis\": 1.422, \"cv\": 0.2113, \"max_min_ratio\": 5.5, \"p1\": 15.0, \"p5\": 17.95, \"p25\": 21.0, \"p75\": 28.0, \"p95\": 34.0, \"p99\": 39.0, \"frac_K_lt_30\": 0.808537, \"frac_K_30_50\": 0.190244, \"frac_K_50_150\": 0.00122, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "results",
+          "metadata_parent_table": "races",
+          "metadata_fk_column": "raceId"
+        },
+        {
+          "input": "rel-f1/results.driverId -> drivers",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"results\", \"parent_table\": \"drivers\", \"fk_column\": \"driverId\", \"pk_column\": \"driverId\", \"num_parents_with_children\": 806, \"num_parents_without_children\": 51, \"num_parents_total\": 857, \"total_children\": 20323, \"min\": 1, \"max\": 288, \"mean\": 25.2146, \"median\": 6.0, \"std\": 44.7487, \"skewness\": 2.7123, \"kurtosis\": 7.7377, \"cv\": 1.7747, \"max_min_ratio\": 288.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 2.0, \"p75\": 25.0, \"p95\": 128.75, \"p99\": 209.85, \"frac_K_lt_30\": 0.779156, \"frac_K_30_50\": 0.062035, \"frac_K_50_150\": 0.120347, \"frac_K_150_300\": 0.038462, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "results",
+          "metadata_parent_table": "drivers",
+          "metadata_fk_column": "driverId"
+        },
+        {
+          "input": "rel-f1/results.constructorId -> constructors",
+          "output": "{\"dataset\": \"rel-f1\", \"child_table\": \"results\", \"parent_table\": \"constructors\", \"fk_column\": \"constructorId\", \"pk_column\": \"constructorId\", \"num_parents_with_children\": 199, \"num_parents_without_children\": 12, \"num_parents_total\": 211, \"total_children\": 20323, \"min\": 1, \"max\": 1829, \"mean\": 102.1256, \"median\": 14.0, \"std\": 227.1343, \"skewness\": 4.2385, \"kurtosis\": 22.6827, \"cv\": 2.2241, \"max_min_ratio\": 1829.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 2.0, \"p75\": 85.5, \"p95\": 527.8, \"p99\": 1071.92, \"frac_K_lt_30\": 0.577889, \"frac_K_30_50\": 0.070352, \"frac_K_50_150\": 0.175879, \"frac_K_150_300\": 0.095477, \"frac_K_gte_300\": 0.080402, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-f1",
+          "metadata_child_table": "results",
+          "metadata_parent_table": "constructors",
+          "metadata_fk_column": "constructorId"
+        }
+      ]
+    },
+    {
+      "dataset": "rel-stack",
+      "examples": [
+        {
+          "input": "rel-stack/comments.UserId -> users",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"comments\", \"parent_table\": \"users\", \"fk_column\": \"UserId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 53226, \"num_parents_without_children\": 202134, \"num_parents_total\": 255360, \"total_children\": 612288, \"min\": 1, \"max\": 40851, \"mean\": 11.5036, \"median\": 2.0, \"std\": 235.2185, \"skewness\": 123.308, \"kurtosis\": 19204.4894, \"cv\": 20.4475, \"max_min_ratio\": 40851.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 5.0, \"p95\": 21.0, \"p99\": 102.0, \"frac_K_lt_30\": 0.964623, \"frac_K_30_50\": 0.014523, \"frac_K_50_150\": 0.013922, \"frac_K_150_300\": 0.003438, \"frac_K_gte_300\": 0.003495, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "comments",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "UserId"
+        },
+        {
+          "input": "rel-stack/comments.PostId -> posts",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"comments\", \"parent_table\": \"posts\", \"fk_column\": \"PostId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 187483, \"num_parents_without_children\": 146410, \"num_parents_total\": 333893, \"total_children\": 623962, \"min\": 1, \"max\": 66, \"mean\": 3.3281, \"median\": 2.0, \"std\": 2.8086, \"skewness\": 2.7758, \"kurtosis\": 16.331, \"cv\": 0.8439, \"max_min_ratio\": 66.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 4.0, \"p95\": 9.0, \"p99\": 14.0, \"frac_K_lt_30\": 0.999632, \"frac_K_30_50\": 0.000352, \"frac_K_50_150\": 1.6e-05, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "comments",
+          "metadata_parent_table": "posts",
+          "metadata_fk_column": "PostId"
+        },
+        {
+          "input": "rel-stack/badges.UserId -> users",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"badges\", \"parent_table\": \"users\", \"fk_column\": \"UserId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 141717, \"num_parents_without_children\": 113643, \"num_parents_total\": 255360, \"total_children\": 463463, \"min\": 1, \"max\": 1578, \"mean\": 3.2703, \"median\": 2.0, \"std\": 10.4941, \"skewness\": 61.3953, \"kurtosis\": 6875.3121, \"cv\": 3.2089, \"max_min_ratio\": 1578.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 3.0, \"p95\": 10.0, \"p99\": 25.0, \"frac_K_lt_30\": 0.992626, \"frac_K_30_50\": 0.004276, \"frac_K_50_150\": 0.002597, \"frac_K_150_300\": 0.000353, \"frac_K_gte_300\": 0.000148, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "badges",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "UserId"
+        },
+        {
+          "input": "rel-stack/postLinks.PostId -> posts",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"postLinks\", \"parent_table\": \"posts\", \"fk_column\": \"PostId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 37820, \"num_parents_without_children\": 296073, \"num_parents_total\": 333893, \"total_children\": 61171, \"min\": 1, \"max\": 25, \"mean\": 1.6174, \"median\": 1.0, \"std\": 1.1095, \"skewness\": 4.0277, \"kurtosis\": 37.223, \"cv\": 0.6859, \"max_min_ratio\": 25.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 4.0, \"p99\": 6.0, \"frac_K_lt_30\": 1.0, \"frac_K_30_50\": 0.0, \"frac_K_50_150\": 0.0, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "postLinks",
+          "metadata_parent_table": "posts",
+          "metadata_fk_column": "PostId"
+        },
+        {
+          "input": "rel-stack/postLinks.RelatedPostId -> posts",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"postLinks\", \"parent_table\": \"posts\", \"fk_column\": \"RelatedPostId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 24856, \"num_parents_without_children\": 309037, \"num_parents_total\": 333893, \"total_children\": 75588, \"min\": 1, \"max\": 392, \"mean\": 3.041, \"median\": 1.0, \"std\": 8.3726, \"skewness\": 18.4344, \"kurtosis\": 561.1489, \"cv\": 2.7532, \"max_min_ratio\": 392.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 9.0, \"p99\": 30.0, \"frac_K_lt_30\": 0.98962, \"frac_K_30_50\": 0.006075, \"frac_K_50_150\": 0.003862, \"frac_K_150_300\": 0.000282, \"frac_K_gte_300\": 0.000161, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "postLinks",
+          "metadata_parent_table": "posts",
+          "metadata_fk_column": "RelatedPostId"
+        },
+        {
+          "input": "rel-stack/postHistory.PostId -> posts",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"postHistory\", \"parent_table\": \"posts\", \"fk_column\": \"PostId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 333893, \"num_parents_without_children\": 0, \"num_parents_total\": 333893, \"total_children\": 1175368, \"min\": 1, \"max\": 76, \"mean\": 3.5202, \"median\": 3.0, \"std\": 2.8142, \"skewness\": 2.7348, \"kurtosis\": 18.9624, \"cv\": 0.7994, \"max_min_ratio\": 76.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 5.0, \"p95\": 8.0, \"p99\": 13.0, \"frac_K_lt_30\": 0.999434, \"frac_K_30_50\": 0.000554, \"frac_K_50_150\": 1.2e-05, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "postHistory",
+          "metadata_parent_table": "posts",
+          "metadata_fk_column": "PostId"
+        },
+        {
+          "input": "rel-stack/postHistory.UserId -> users",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"postHistory\", \"parent_table\": \"users\", \"fk_column\": \"UserId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 84964, \"num_parents_without_children\": 170396, \"num_parents_total\": 255360, \"total_children\": 1100031, \"min\": 1, \"max\": 69917, \"mean\": 12.947, \"median\": 3.0, \"std\": 290.173, \"skewness\": 180.8429, \"kurtosis\": 40662.6816, \"cv\": 22.4123, \"max_min_ratio\": 69917.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 3.0, \"p75\": 7.0, \"p95\": 29.0, \"p99\": 107.0, \"frac_K_lt_30\": 0.951921, \"frac_K_30_50\": 0.022409, \"frac_K_50_150\": 0.019102, \"frac_K_150_300\": 0.003719, \"frac_K_gte_300\": 0.002848, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "postHistory",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "UserId"
+        },
+        {
+          "input": "rel-stack/votes.PostId -> posts",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"votes\", \"parent_table\": \"posts\", \"fk_column\": \"PostId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 276663, \"num_parents_without_children\": 57230, \"num_parents_total\": 333893, \"total_children\": 1199831, \"min\": 1, \"max\": 1561, \"mean\": 4.3368, \"median\": 2.0, \"std\": 10.3979, \"skewness\": 32.6934, \"kurtosis\": 2870.3197, \"cv\": 2.3976, \"max_min_ratio\": 1561.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 4.0, \"p95\": 13.0, \"p99\": 35.0, \"frac_K_lt_30\": 0.986912, \"frac_K_30_50\": 0.007717, \"frac_K_50_150\": 0.004699, \"frac_K_150_300\": 0.000535, \"frac_K_gte_300\": 0.000137, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "votes",
+          "metadata_parent_table": "posts",
+          "metadata_fk_column": "PostId"
+        },
+        {
+          "input": "rel-stack/votes.UserId -> users",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"votes\", \"parent_table\": \"users\", \"fk_column\": \"UserId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 2608, \"num_parents_without_children\": 252752, \"num_parents_total\": 255360, \"total_children\": 5182, \"min\": 1, \"max\": 168, \"mean\": 1.987, \"median\": 1.0, \"std\": 5.006, \"skewness\": 21.5212, \"kurtosis\": 613.8957, \"cv\": 2.5194, \"max_min_ratio\": 168.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 5.0, \"p99\": 14.0, \"frac_K_lt_30\": 0.996933, \"frac_K_30_50\": 0.001917, \"frac_K_50_150\": 0.000767, \"frac_K_150_300\": 0.000383, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "votes",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "UserId"
+        },
+        {
+          "input": "rel-stack/posts.OwnerUserId -> users",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"posts\", \"parent_table\": \"users\", \"fk_column\": \"OwnerUserId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 84180, \"num_parents_without_children\": 171180, \"num_parents_total\": 255360, \"total_children\": 328648, \"min\": 1, \"max\": 4672, \"mean\": 3.9041, \"median\": 1.0, \"std\": 34.4887, \"skewness\": 62.9859, \"kurtosis\": 5968.5517, \"cv\": 8.834, \"max_min_ratio\": 4672.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 9.0, \"p99\": 38.0, \"frac_K_lt_30\": 0.986339, \"frac_K_30_50\": 0.00651, \"frac_K_50_150\": 0.005084, \"frac_K_150_300\": 0.001033, \"frac_K_gte_300\": 0.001033, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "posts",
+          "metadata_parent_table": "users",
+          "metadata_fk_column": "OwnerUserId"
+        },
+        {
+          "input": "rel-stack/posts.ParentId -> posts",
+          "output": "{\"dataset\": \"rel-stack\", \"child_table\": \"posts\", \"parent_table\": \"posts\", \"fk_column\": \"ParentId\", \"pk_column\": \"Id\", \"num_parents_with_children\": 115363, \"num_parents_without_children\": 218530, \"num_parents_total\": 333893, \"total_children\": 167355, \"min\": 1, \"max\": 151, \"mean\": 1.4507, \"median\": 1.0, \"std\": 1.1611, \"skewness\": 29.0827, \"kurtosis\": 2818.587, \"cv\": 0.8004, \"max_min_ratio\": 151.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 3.0, \"p99\": 5.0, \"frac_K_lt_30\": 0.999905, \"frac_K_30_50\": 6.9e-05, \"frac_K_50_150\": 1.7e-05, \"frac_K_150_300\": 9e-06, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-stack",
+          "metadata_child_table": "posts",
+          "metadata_parent_table": "posts",
+          "metadata_fk_column": "ParentId"
+        }
+      ]
+    },
+    {
+      "dataset": "rel-trial",
+      "examples": [
+        {
+          "input": "rel-trial/designs.nct_id -> studies",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"designs\", \"parent_table\": \"studies\", \"fk_column\": \"nct_id\", \"pk_column\": \"nct_id\", \"num_parents_with_children\": 249093, \"num_parents_without_children\": 637, \"num_parents_total\": 249730, \"total_children\": 249093, \"min\": 1, \"max\": 1, \"mean\": 1.0, \"median\": 1.0, \"std\": 0.0, \"skewness\": 0.0, \"kurtosis\": 0.0, \"cv\": 0.0, \"max_min_ratio\": 1.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 1.0, \"p95\": 1.0, \"p99\": 1.0, \"frac_K_lt_30\": 1.0, \"frac_K_30_50\": 0.0, \"frac_K_50_150\": 0.0, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "designs",
+          "metadata_parent_table": "studies",
+          "metadata_fk_column": "nct_id"
+        },
+        {
+          "input": "rel-trial/eligibilities.nct_id -> studies",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"eligibilities\", \"parent_table\": \"studies\", \"fk_column\": \"nct_id\", \"pk_column\": \"nct_id\", \"num_parents_with_children\": 249730, \"num_parents_without_children\": 0, \"num_parents_total\": 249730, \"total_children\": 249730, \"min\": 1, \"max\": 1, \"mean\": 1.0, \"median\": 1.0, \"std\": 0.0, \"skewness\": 0.0, \"kurtosis\": 0.0, \"cv\": 0.0, \"max_min_ratio\": 1.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 1.0, \"p95\": 1.0, \"p99\": 1.0, \"frac_K_lt_30\": 1.0, \"frac_K_30_50\": 0.0, \"frac_K_50_150\": 0.0, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "eligibilities",
+          "metadata_parent_table": "studies",
+          "metadata_fk_column": "nct_id"
+        },
+        {
+          "input": "rel-trial/drop_withdrawals.nct_id -> studies",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"drop_withdrawals\", \"parent_table\": \"studies\", \"fk_column\": \"nct_id\", \"pk_column\": \"nct_id\", \"num_parents_with_children\": 32129, \"num_parents_without_children\": 217601, \"num_parents_total\": 249730, \"total_children\": 381199, \"min\": 1, \"max\": 858, \"mean\": 11.8646, \"median\": 6.0, \"std\": 21.423, \"skewness\": 10.6506, \"kurtosis\": 234.2835, \"cv\": 1.8056, \"max_min_ratio\": 858.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 2.0, \"p75\": 14.0, \"p95\": 40.0, \"p99\": 90.72, \"frac_K_lt_30\": 0.915839, \"frac_K_30_50\": 0.050702, \"frac_K_50_150\": 0.030066, \"frac_K_150_300\": 0.002677, \"frac_K_gte_300\": 0.000716, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "drop_withdrawals",
+          "metadata_parent_table": "studies",
+          "metadata_fk_column": "nct_id"
+        },
+        {
+          "input": "rel-trial/conditions_studies.nct_id -> studies",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"conditions_studies\", \"parent_table\": \"studies\", \"fk_column\": \"nct_id\", \"pk_column\": \"nct_id\", \"num_parents_with_children\": 203786, \"num_parents_without_children\": 45944, \"num_parents_total\": 249730, \"total_children\": 408422, \"min\": 1, \"max\": 65, \"mean\": 2.0042, \"median\": 2.0, \"std\": 1.4932, \"skewness\": 6.6216, \"kurtosis\": 136.2762, \"cv\": 0.7451, \"max_min_ratio\": 65.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 4.0, \"p99\": 7.0, \"frac_K_lt_30\": 0.999809, \"frac_K_30_50\": 0.000162, \"frac_K_50_150\": 2.9e-05, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "conditions_studies",
+          "metadata_parent_table": "studies",
+          "metadata_fk_column": "nct_id"
+        },
+        {
+          "input": "rel-trial/conditions_studies.condition_id -> conditions",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"conditions_studies\", \"parent_table\": \"conditions\", \"fk_column\": \"condition_id\", \"pk_column\": \"condition_id\", \"num_parents_with_children\": 3924, \"num_parents_without_children\": 49, \"num_parents_total\": 3973, \"total_children\": 408422, \"min\": 1, \"max\": 6335, \"mean\": 104.0831, \"median\": 15.0, \"std\": 338.6941, \"skewness\": 7.8618, \"kurtosis\": 87.448, \"cv\": 3.2541, \"max_min_ratio\": 6335.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 4.0, \"p75\": 57.0, \"p95\": 489.85, \"p99\": 1697.11, \"frac_K_lt_30\": 0.639908, \"frac_K_30_50\": 0.087156, \"frac_K_50_150\": 0.144495, \"frac_K_150_300\": 0.053007, \"frac_K_gte_300\": 0.075433, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "conditions_studies",
+          "metadata_parent_table": "conditions",
+          "metadata_fk_column": "condition_id"
+        },
+        {
+          "input": "rel-trial/outcomes.nct_id -> studies",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"outcomes\", \"parent_table\": \"studies\", \"fk_column\": \"nct_id\", \"pk_column\": \"nct_id\", \"num_parents_with_children\": 52941, \"num_parents_without_children\": 196789, \"num_parents_total\": 249730, \"total_children\": 411933, \"min\": 1, \"max\": 261, \"mean\": 7.781, \"median\": 5.0, \"std\": 10.1814, \"skewness\": 5.4443, \"kurtosis\": 56.1674, \"cv\": 1.3085, \"max_min_ratio\": 261.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 2.0, \"p75\": 9.0, \"p95\": 24.0, \"p99\": 49.0, \"frac_K_lt_30\": 0.96753, \"frac_K_30_50\": 0.022535, \"frac_K_50_150\": 0.009633, \"frac_K_150_300\": 0.000302, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "outcomes",
+          "metadata_parent_table": "studies",
+          "metadata_fk_column": "nct_id"
+        },
+        {
+          "input": "rel-trial/reported_event_totals.nct_id -> studies",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"reported_event_totals\", \"parent_table\": \"studies\", \"fk_column\": \"nct_id\", \"pk_column\": \"nct_id\", \"num_parents_with_children\": 52751, \"num_parents_without_children\": 196979, \"num_parents_total\": 249730, \"total_children\": 383064, \"min\": 3, \"max\": 225, \"mean\": 7.2617, \"median\": 6.0, \"std\": 5.7485, \"skewness\": 5.3213, \"kurtosis\": 74.641, \"cv\": 0.7916, \"max_min_ratio\": 75.0, \"p1\": 3.0, \"p5\": 3.0, \"p25\": 3.0, \"p75\": 9.0, \"p95\": 18.0, \"p99\": 30.0, \"frac_K_lt_30\": 0.987659, \"frac_K_30_50\": 0.010199, \"frac_K_50_150\": 0.002123, \"frac_K_150_300\": 1.9e-05, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": false}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "reported_event_totals",
+          "metadata_parent_table": "studies",
+          "metadata_fk_column": "nct_id"
+        },
+        {
+          "input": "rel-trial/facilities_studies.nct_id -> studies",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"facilities_studies\", \"parent_table\": \"studies\", \"fk_column\": \"nct_id\", \"pk_column\": \"nct_id\", \"num_parents_with_children\": 227838, \"num_parents_without_children\": 21892, \"num_parents_total\": 249730, \"total_children\": 1798765, \"min\": 1, \"max\": 3511, \"mean\": 7.8949, \"median\": 1.0, \"std\": 34.8849, \"skewness\": 21.1095, \"kurtosis\": 966.2693, \"cv\": 4.4187, \"max_min_ratio\": 3511.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 35.0, \"p99\": 126.0, \"frac_K_lt_30\": 0.94238, \"frac_K_30_50\": 0.022051, \"frac_K_50_150\": 0.027954, \"frac_K_150_300\": 0.005671, \"frac_K_gte_300\": 0.001944, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "facilities_studies",
+          "metadata_parent_table": "studies",
+          "metadata_fk_column": "nct_id"
+        },
+        {
+          "input": "rel-trial/facilities_studies.facility_id -> facilities",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"facilities_studies\", \"parent_table\": \"facilities\", \"fk_column\": \"facility_id\", \"pk_column\": \"facility_id\", \"num_parents_with_children\": 431513, \"num_parents_without_children\": 21720, \"num_parents_total\": 453233, \"total_children\": 1798765, \"min\": 1, \"max\": 203694, \"mean\": 4.1685, \"median\": 1.0, \"std\": 403.3589, \"skewness\": 398.4997, \"kurtosis\": 178450.9633, \"cv\": 96.7634, \"max_min_ratio\": 203694.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 1.0, \"p95\": 7.0, \"p99\": 32.0, \"frac_K_lt_30\": 0.989134, \"frac_K_30_50\": 0.005064, \"frac_K_50_150\": 0.004579, \"frac_K_150_300\": 0.000769, \"frac_K_gte_300\": 0.000454, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "facilities_studies",
+          "metadata_parent_table": "facilities",
+          "metadata_fk_column": "facility_id"
+        },
+        {
+          "input": "rel-trial/sponsors_studies.nct_id -> studies",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"sponsors_studies\", \"parent_table\": \"studies\", \"fk_column\": \"nct_id\", \"pk_column\": \"nct_id\", \"num_parents_with_children\": 249730, \"num_parents_without_children\": 0, \"num_parents_total\": 249730, \"total_children\": 391462, \"min\": 1, \"max\": 171, \"mean\": 1.5675, \"median\": 1.0, \"std\": 1.3935, \"skewness\": 16.7366, \"kurtosis\": 1126.6134, \"cv\": 0.889, \"max_min_ratio\": 171.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 3.0, \"p99\": 6.0, \"frac_K_lt_30\": 0.99986, \"frac_K_30_50\": 0.000104, \"frac_K_50_150\": 3.2e-05, \"frac_K_150_300\": 4e-06, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "sponsors_studies",
+          "metadata_parent_table": "studies",
+          "metadata_fk_column": "nct_id"
+        },
+        {
+          "input": "rel-trial/sponsors_studies.sponsor_id -> sponsors",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"sponsors_studies\", \"parent_table\": \"sponsors\", \"fk_column\": \"sponsor_id\", \"pk_column\": \"sponsor_id\", \"num_parents_with_children\": 48796, \"num_parents_without_children\": 4445, \"num_parents_total\": 53241, \"total_children\": 391462, \"min\": 1, \"max\": 6731, \"mean\": 8.0224, \"median\": 1.0, \"std\": 65.5202, \"skewness\": 41.493, \"kurtosis\": 2984.5662, \"cv\": 8.1671, \"max_min_ratio\": 6731.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 3.0, \"p95\": 20.0, \"p99\": 118.0, \"frac_K_lt_30\": 0.96469, \"frac_K_30_50\": 0.012665, \"frac_K_50_150\": 0.014878, \"frac_K_150_300\": 0.004017, \"frac_K_gte_300\": 0.00375, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "sponsors_studies",
+          "metadata_parent_table": "sponsors",
+          "metadata_fk_column": "sponsor_id"
+        },
+        {
+          "input": "rel-trial/outcome_analyses.nct_id -> studies",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"outcome_analyses\", \"parent_table\": \"studies\", \"fk_column\": \"nct_id\", \"pk_column\": \"nct_id\", \"num_parents_with_children\": 18222, \"num_parents_without_children\": 231508, \"num_parents_total\": 249730, \"total_children\": 225846, \"min\": 1, \"max\": 2863, \"mean\": 12.3941, \"median\": 4.0, \"std\": 41.0025, \"skewness\": 25.9487, \"kurtosis\": 1398.8243, \"cv\": 3.3082, \"max_min_ratio\": 2863.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 2.0, \"p75\": 10.0, \"p95\": 42.0, \"p99\": 143.0, \"frac_K_lt_30\": 0.917572, \"frac_K_30_50\": 0.040775, \"frac_K_50_150\": 0.032214, \"frac_K_150_300\": 0.00664, \"frac_K_gte_300\": 0.002799, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "outcome_analyses",
+          "metadata_parent_table": "studies",
+          "metadata_fk_column": "nct_id"
+        },
+        {
+          "input": "rel-trial/outcome_analyses.outcome_id -> outcomes",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"outcome_analyses\", \"parent_table\": \"outcomes\", \"fk_column\": \"outcome_id\", \"pk_column\": \"id\", \"num_parents_with_children\": 92853, \"num_parents_without_children\": 319080, \"num_parents_total\": 411933, \"total_children\": 225846, \"min\": 1, \"max\": 442, \"mean\": 2.4323, \"median\": 1.0, \"std\": 5.1659, \"skewness\": 18.213, \"kurtosis\": 811.3612, \"cv\": 2.1239, \"max_min_ratio\": 442.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 7.0, \"p99\": 20.0, \"frac_K_lt_30\": 0.994411, \"frac_K_30_50\": 0.00378, \"frac_K_50_150\": 0.001745, \"frac_K_150_300\": 5.4e-05, \"frac_K_gte_300\": 1.1e-05, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "outcome_analyses",
+          "metadata_parent_table": "outcomes",
+          "metadata_fk_column": "outcome_id"
+        },
+        {
+          "input": "rel-trial/interventions_studies.nct_id -> studies",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"interventions_studies\", \"parent_table\": \"studies\", \"fk_column\": \"nct_id\", \"pk_column\": \"nct_id\", \"num_parents_with_children\": 90364, \"num_parents_without_children\": 159366, \"num_parents_total\": 249730, \"total_children\": 171771, \"min\": 1, \"max\": 139, \"mean\": 1.9009, \"median\": 1.0, \"std\": 1.6921, \"skewness\": 11.7272, \"kurtosis\": 630.9082, \"cv\": 0.8902, \"max_min_ratio\": 139.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 1.0, \"p75\": 2.0, \"p95\": 5.0, \"p99\": 8.0, \"frac_K_lt_30\": 0.999878, \"frac_K_30_50\": 8.9e-05, \"frac_K_50_150\": 3.3e-05, \"frac_K_150_300\": 0.0, \"frac_K_gte_300\": 0.0, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "interventions_studies",
+          "metadata_parent_table": "studies",
+          "metadata_fk_column": "nct_id"
+        },
+        {
+          "input": "rel-trial/interventions_studies.intervention_id -> interventions",
+          "output": "{\"dataset\": \"rel-trial\", \"child_table\": \"interventions_studies\", \"parent_table\": \"interventions\", \"fk_column\": \"intervention_id\", \"pk_column\": \"intervention_id\", \"num_parents_with_children\": 3432, \"num_parents_without_children\": 30, \"num_parents_total\": 3462, \"total_children\": 171771, \"min\": 1, \"max\": 1679, \"mean\": 50.0498, \"median\": 10.0, \"std\": 126.0427, \"skewness\": 5.889, \"kurtosis\": 46.7681, \"cv\": 2.5183, \"max_min_ratio\": 1679.0, \"p1\": 1.0, \"p5\": 1.0, \"p25\": 2.75, \"p75\": 39.0, \"p95\": 241.0, \"p99\": 628.9, \"frac_K_lt_30\": 0.704837, \"frac_K_30_50\": 0.078963, \"frac_K_50_150\": 0.136364, \"frac_K_150_300\": 0.043706, \"frac_K_gte_300\": 0.036131, \"spans_2_orders_of_magnitude\": true}",
+          "metadata_fold": "full",
+          "metadata_dataset": "rel-trial",
+          "metadata_child_table": "interventions_studies",
+          "metadata_parent_table": "interventions",
+          "metadata_fk_column": "intervention_id"
+        }
+      ]
+    }
+  ]
+}

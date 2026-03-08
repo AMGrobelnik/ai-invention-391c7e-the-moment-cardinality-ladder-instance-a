@@ -1,0 +1,176 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bi et~al.(2023)Bi, Du, Fu, Wang, Han, and Zhang]{Bi2023}
+Wendong Bi, Lun Du, Qiang Fu, Yanlin Wang, Shi Han, and Dongmei Zhang.
+\newblock {MM-GNN}: Mix-moment graph neural network towards modeling
+  neighborhood feature distribution.
+\newblock In \emph{Proceedings of the 16th ACM International Conference on Web
+  Search and Data Mining (WSDM)}, 2023.
+\newblock \doi{10.1145/3539597.3570457}.
+
+\bibitem[Bonett and Wright(2000)]{Bonett2000}
+Douglas~G. Bonett and Thomas~A. Wright.
+\newblock Sample size requirements for estimating {Pearson}, {Kendall} and
+  {Spearman} correlations.
+\newblock \emph{Psychometrika}, 65\penalty0 (1):\penalty0 23--28, 2000.
+
+\bibitem[Chen et~al.(2025)Chen, Kanatsoulis, and Leskovec]{Chen2025}
+Tianlang Chen, Charilaos~I. Kanatsoulis, and Jure Leskovec.
+\newblock {RelGNN}: Composite message passing for relational deep learning.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+\newblock arXiv:2502.06784.
+
+\bibitem[Corso et~al.(2020)Corso, Cavalleri, Beaini, Li{\`{o}}, and
+  Veli{\v{c}}kovi{\'{c}}]{Corso2020}
+Gabriele Corso, Luca Cavalleri, Dominique Beaini, Pietro Li{\`{o}}, and Petar
+  Veli{\v{c}}kovi{\'{c}}.
+\newblock Principal neighbourhood aggregation for graph nets.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2020.
+\newblock arXiv:2004.05718.
+
+\bibitem[Dwivedi et~al.(2025)Dwivedi, Kanatsoulis, Huang, and
+  Leskovec]{Dwivedi2025}
+Vijay~Prakash Dwivedi, Charilaos~I. Kanatsoulis, Shenyang Huang, and Jure
+  Leskovec.
+\newblock Relational deep learning: Challenges, foundations and next-generation
+  architectures.
+\newblock In \emph{Proceedings of the 31st ACM SIGKDD Conference on Knowledge
+  Discovery and Data Mining}, 2025.
+\newblock \doi{10.1145/3711896.3736558}.
+
+\bibitem[Gambhir et~al.(2024)Gambhir, Osathapan, and Thaler]{Gambhir2024}
+Rikab Gambhir, Athis Osathapan, and Jesse Thaler.
+\newblock Moments of clarity: Streamlining latent spaces in machine learning
+  using moment pooling.
+\newblock \emph{Physical Review D}, 110:\penalty0 074020, 2024.
+\newblock arXiv:2403.08854.
+
+\bibitem[Gilmer et~al.(2017)Gilmer, Schoenholz, Riley, Vinyals, and
+  Dahl]{Gilmer2017}
+Justin Gilmer, Samuel~S. Schoenholz, Patrick~F. Riley, Oriol Vinyals, and
+  George~E. Dahl.
+\newblock Neural message passing for quantum chemistry.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning (ICML)}, pages 1263--1272, 2017.
+
+\bibitem[Giovanni et~al.(2024)Giovanni, Rusch, Bronstein, Deac, Lackenby,
+  Mishra, and Veli{\v{c}}kovi{\'{c}}]{DiGiovanni2024}
+Francesco~Di Giovanni, T.~Konstantin Rusch, Michael~M. Bronstein, Andreea Deac,
+  Marc Lackenby, Siddhartha Mishra, and Petar Veli{\v{c}}kovi{\'{c}}.
+\newblock How does over-squashing affect the power of {GNNs}?
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+\newblock arXiv:2306.03589.
+
+\bibitem[Gu et~al.(2026)Gu, Ranjan, Kanatsoulis, Tang, Jurkovic, Hudovernik,
+  Znidar, Chaturvedi, Shroff, Li, and Leskovec]{Gu2026}
+Jiaqi Gu, Rishabh Ranjan, Charilaos~I. Kanatsoulis, Haiming Tang, Martin
+  Jurkovic, Valter Hudovernik, Mark Znidar, Pranshu Chaturvedi, Parth Shroff,
+  Fengyu Li, and Jure Leskovec.
+\newblock {RelBench} v2: A large-scale benchmark and repository for relational
+  data.
+\newblock \emph{arXiv preprint arXiv:2602.12606}, 2026.
+
+\bibitem[Hamilton et~al.(2017)Hamilton, Ying, and Leskovec]{Hamilton2017}
+William~L. Hamilton, Zhitao Ying, and Jure Leskovec.
+\newblock Inductive representation learning on large graphs.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2017.
+\newblock arXiv:1706.02216.
+
+\bibitem[Kipf and Welling(2017)]{Kipf2017}
+Thomas~N. Kipf and Max Welling.
+\newblock Semi-supervised classification with graph convolutional networks.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2017.
+\newblock arXiv:1609.02907.
+
+\bibitem[Kortvelesy et~al.(2023)Kortvelesy, Morad, and Prorok]{Kortvelesy2023}
+Ryan Kortvelesy, Steven~D. Morad, and Amanda Prorok.
+\newblock Generalised f-mean aggregation for graph neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+\newblock arXiv:2306.13826.
+
+\bibitem[Robinson et~al.(2024)Robinson, Ranjan, Hu, Huang, Han, Dobles, Fey,
+  Lenssen, Yuan, Zhang, He, and Leskovec]{Robinson2024}
+Joshua Robinson, Rishabh Ranjan, Weihua Hu, Kexin Huang, Jiaqi Han, Alejandro
+  Dobles, Matthias Fey, Jan~E. Lenssen, Yiwen Yuan, Zecheng Zhang, Xinwei He,
+  and Jure Leskovec.
+\newblock {RelBench}: A benchmark for deep learning on relational databases.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+\newblock arXiv:2407.20060.
+
+\bibitem[Schneckenreiter et~al.(2024)Schneckenreiter, Freinschlag, Sestak,
+  Brandstetter, Klambauer, and Mayr]{Schneckenreiter2024}
+Lisa Schneckenreiter, Richard Freinschlag, Florian Sestak, Johannes
+  Brandstetter, G{\"u}nter Klambauer, and Andreas Mayr.
+\newblock {GNN-VPA}: A variance-preserving aggregation strategy for graph
+  neural networks.
+\newblock In \emph{Tiny Papers @ ICLR}, 2024.
+\newblock arXiv:2403.04747.
+
+\bibitem[Sun et~al.(2025)Sun, Chang, Yang, Huang, and Wang]{Sun2025}
+Junshu Sun, Wanxing Chang, Chen Yang, Qingming Huang, and Shuhui Wang.
+\newblock Relieving the over-aggregating effect in graph transformers.
+\newblock In \emph{Proceedings of the 31st ACM SIGKDD Conference on Knowledge
+  Discovery and Data Mining}, 2025.
+\newblock arXiv:2510.21267.
+
+\bibitem[Topping et~al.(2022)Topping, Giovanni, Chamberlain, Dong, and
+  Bronstein]{Topping2022}
+Jake Topping, Francesco~Di Giovanni, Benjamin~P. Chamberlain, Xiaowen Dong, and
+  Michael~M. Bronstein.
+\newblock Understanding over-squashing and bottlenecks on graphs via curvature.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+\newblock arXiv:2111.14522.
+
+\bibitem[Veli{\v{c}}kovi{\'{c}} et~al.(2018)Veli{\v{c}}kovi{\'{c}}, Cucurull,
+  Casanova, Romero, Li{\`{o}}, and Bengio]{Velickovic2018}
+Petar Veli{\v{c}}kovi{\'{c}}, Guillem Cucurull, Arantxa Casanova, Adriana
+  Romero, Pietro Li{\`{o}}, and Yoshua Bengio.
+\newblock Graph attention networks.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2018.
+\newblock arXiv:1710.10903.
+
+\bibitem[Wu et~al.(2019)Wu, He, and Xu]{Wu2019}
+Jun Wu, Jingrui He, and Jiejun Xu.
+\newblock {DEMO-Net}: Degree-specific graph neural networks for node and graph
+  classification.
+\newblock In \emph{Proceedings of the 25th ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, 2019.
+\newblock \doi{10.1145/3292500.3330950}.
+
+\bibitem[Xu et~al.(2019)Xu, Hu, Leskovec, and Jegelka]{Xu2019}
+Keyulu Xu, Weihua Hu, Jure Leskovec, and Stefanie Jegelka.
+\newblock How powerful are graph neural networks?
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+\newblock arXiv:1810.00826.
+
+\bibitem[Zaheer et~al.(2017)Zaheer, Kottur, Ravanbakhsh, P{\'o}czos,
+  Salakhutdinov, and Smola]{Zaheer2017}
+Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnab{\'a}s P{\'o}czos,
+  Ruslan Salakhutdinov, and Alexander Smola.
+\newblock Deep sets.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2017.
+\newblock arXiv:1703.06114.
+
+\bibitem[Zhang and Xie(2020)]{Zhang2020}
+Shuo Zhang and Lei Xie.
+\newblock Improving attention mechanism in graph neural networks via
+  cardinality preservation.
+\newblock In \emph{Proceedings of the 29th International Joint Conference on
+  Artificial Intelligence (IJCAI)}, pages 1395--1402, 2020.
+\newblock \doi{10.24963/IJCAI.2020/194}.
+
+\end{thebibliography}
